@@ -194,7 +194,13 @@ function App() {
       </header>
 
       {selectedService ? (
-        <ServiceDetail service={selectedService} onBack={closeDetail} />
+        <ServiceDetail
+          service={selectedService}
+          onBack={closeDetail}
+          whatsapp={contactLocations.find(
+            ({ division }) => division === (selectedService.division === 'typing' ? 'UNITY TYPING' : 'UNITY TRAVELS'),
+          ).whatsapp}
+        />
       ) : (
         <main id="top">
           <section className="hero-section">
@@ -292,8 +298,7 @@ function App() {
                 </h2>
               </div>
               <p className="section-side-copy">
-                Explore a starting selection of services. Select a card to review the current
-                service detail structure.
+                Choose a service to learn more or send an enquiry.
               </p>
             </div>
 
@@ -406,7 +411,6 @@ function App() {
                 </div>
                 <p className="social-handle">
                   Unity Travels: @unity_travels_uae
-                  <small>No separate Unity Travels URL has been supplied.</small>
                 </p>
               </div>
             </div>
@@ -433,7 +437,6 @@ function App() {
                   </div>
                 ))}
               </div>
-              <small>No email, opening hours or map details have been supplied yet.</small>
             </div>
           </section>
         </main>
